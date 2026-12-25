@@ -362,6 +362,7 @@ namespace AfinaPC
             using (var hijo = Process.Start(new ProcessStartInfo(Assembly.GetExecutingAssembly().Location, "dormir") { UseShellExecute = false, CreateNoWindow = true }))
                 try
                 {
+                    hijo.PriorityClass = ProcessPriorityClass.Normal; // hereda una inferior en GitHub Actions
                     Thread.Sleep(1500);
                     var p = Procesos.Leer().Single(x => x.Id == hijo.Id);
                     Es(!Procesos.Protegido(p), "protegido");
